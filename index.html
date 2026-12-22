@@ -199,6 +199,20 @@
     body{max-width:480px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.08);}
   }
 </style>
+<!-- PostHog (UE) : comptage anonyme des consultations, sans cookie, sans enregistrement de session ni capture des clics (page avec codes d'accès) -->
+<script type="module">
+  import posthog from 'https://cdn.jsdelivr.net/npm/posthog-js@1/+esm';
+  posthog.init('phc_qjX9hrtMEbareBEGq864UGteswWrGQCK693ZGatfcKKy', {
+    api_host: 'https://eu.i.posthog.com',
+    cookieless_mode: 'always',
+    person_profiles: 'never',
+    autocapture: false,
+    disable_session_recording: true,
+    disable_surveys: true,
+    capture_pageleave: true
+  });
+  posthog.register({ site: 'livret d’accueil' });
+</script>
 </head>
 <body>
 
